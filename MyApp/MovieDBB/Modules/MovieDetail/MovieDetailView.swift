@@ -14,7 +14,9 @@ struct MovieDetailView: View {
             case .idle, .loading:
                 LoadingView()
             case let .failed(message):
-                ErrorStateView(message: message) { Task { await presenter.load() } }
+                ErrorStateView(message: message) {
+                    Task { await presenter.load() }
+                }
             case let .loaded(detail):
                 content(for: detail)
             }
@@ -27,9 +29,12 @@ struct MovieDetailView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 AsyncImage(url: presenter.backdropURL(for: detail)) { image in
-                    image.resizable().scaledToFill()
+                    image
+                        .resizable()
+                        .scaledToFill()
                 } placeholder: {
-                    Rectangle().fill(Color.secondary.opacity(0.2))
+                    Rectangle()
+                        .fill(Color.secondary.opacity(0.2))
                 }
                 .frame(height: 200)
                 .clipped()
@@ -40,22 +45,28 @@ struct MovieDetailView: View {
                     VStack(alignment: .leading, spacing: 6) {
                         Text(detail.title).font(.title2.bold())
                         if let tagline = detail.tagline, !tagline.isEmpty {
-                            Text(tagline).font(.subheadline.italic()).foregroundStyle(.secondary)
+                            Text(tagline)
+                                .font(.subheadline.italic())
+                                .foregroundStyle(.secondary)
                         }
                         let meta = presenter.metadata(for: detail)
                         if !meta.isEmpty {
-                            Text(meta).font(.subheadline).foregroundStyle(.secondary)
+                            Text(meta)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
                         }
                         if !detail.genres.isEmpty {
                             Text(detail.genres.map(\.name).joined(separator: ", "))
-                                .font(.caption).foregroundStyle(.secondary)
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
                         }
                     }
                 }
                 .padding(.horizontal)
 
                 VStack(alignment: .leading, spacing: 8) {
-                    Text("Overview").font(.headline)
+                    Text("Overview")
+                        .font(.headline)
                     Text(detail.overview.isEmpty ? "No overview available." : detail.overview)
                         .foregroundStyle(detail.overview.isEmpty ? .secondary : .primary)
                 }
@@ -91,26 +102,34 @@ struct MovieDetailView: View {
         switch presenter.trailerState {
         case .loading:
             Button {} label: {
-                HStack { ProgressView(); Text("Loading trailer…") }.frame(maxWidth: .infinity)
+                HStack { ProgressView(); Text("Loading trailer…") }
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent).controlSize(.large).disabled(true)
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
+            .disabled(true)
         case let .available(key):
             Button {
                 trailerKey = TrailerSelection(key: key)
             } label: {
-                Label("Watch Trailer", systemImage: "play.rectangle.fill").frame(maxWidth: .infinity)
+                Label("Watch Trailer", systemImage: "play.rectangle.fill")
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.borderedProminent).controlSize(.large)
+            .buttonStyle(.borderedProminent)
+            .controlSize(.large)
         case .unavailable:
             Label("No trailer available for this movie", systemImage: "video.slash")
-                .font(.footnote).foregroundStyle(.secondary)
+                .font(.footnote)
+                .foregroundStyle(.secondary)
         case .failed:
             Button {
                 Task { await presenter.retryTrailer() }
             } label: {
-                Label("Couldn't load trailer. Retry", systemImage: "arrow.clockwise").frame(maxWidth: .infinity)
+                Label("Couldn't load trailer. Retry", systemImage: "arrow.clockwise")
+                    .frame(maxWidth: .infinity)
             }
-            .buttonStyle(.bordered).controlSize(.large)
+            .buttonStyle(.bordered)
+            .controlSize(.large)
         }
     }
 }

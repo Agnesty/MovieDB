@@ -11,7 +11,6 @@ final class MovieDetailPresenter {
         case failed(String)
     }
 
-    /// The trailer is optional content: its failure must never block the detail screen.
     enum TrailerState: Equatable {
         case loading
         case available(key: String)
@@ -69,7 +68,6 @@ final class MovieDetailPresenter {
         await applyTrailerResult(from: trailerTask)
     }
 
-    /// Retries only the trailer request, leaving the already-loaded detail on screen.
     func retryTrailer() async {
         guard trailerState == .failed else { return }
         trailerState = .loading

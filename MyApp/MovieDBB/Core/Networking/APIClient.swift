@@ -1,6 +1,5 @@
 import Foundation
 
-/// Abstraction over `URLSession` so networking can be stubbed in tests.
 protocol HTTPSession: Sendable {
     func data(for request: URLRequest) async throws -> (Data, URLResponse)
 }
@@ -11,7 +10,6 @@ protocol APIClientProtocol: Sendable {
     func send<T: Decodable & Sendable>(_ endpoint: Endpoint) async throws -> T
 }
 
-// `JSONDecoder` is only used for decoding after configuration, so sharing it across tasks is safe.
 final class APIClient: APIClientProtocol, @unchecked Sendable {
     private let session: HTTPSession
     private let config: AppConfig

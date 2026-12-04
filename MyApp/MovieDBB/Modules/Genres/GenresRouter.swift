@@ -4,7 +4,6 @@ import SwiftUI
 struct GenresRouter: GenresRouting {
     let dependencies: AppDependencies
 
-    /// Assembles the VIPER stack (View <-> Presenter <-> Interactor, Presenter -> Router).
     func makeModule() -> GenresView {
         let interactor = GenresInteractor(client: dependencies.apiClient)
         let presenter = GenresPresenter(interactor: interactor, router: self)

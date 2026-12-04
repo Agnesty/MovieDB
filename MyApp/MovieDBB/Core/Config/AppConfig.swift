@@ -5,7 +5,6 @@ struct AppConfig: Sendable {
     let apiKey: String
     let imageBaseURL: String
 
-    /// Reads the API key injected through `Config/Secrets.xcconfig` -> Info.plist.
     static let live = AppConfig(
         host: "api.themoviedb.org",
         apiKey: (Bundle.main.object(forInfoDictionaryKey: "TMDBAPIKey") as? String) ?? "",

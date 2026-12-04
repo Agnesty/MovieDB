@@ -22,7 +22,9 @@ struct TrailerView: View {
                         onFail: { presenter.webViewDidFail() }
                     )
                     if presenter.state == .loading {
-                        ProgressView().tint(.white).controlSize(.large)
+                        ProgressView()
+                            .tint(.white)
+                            .controlSize(.large)
                     }
                 } else {
                     failure
@@ -92,7 +94,6 @@ private struct YouTubeWebView: UIViewRepresentable {
 
     private func load(into webView: WKWebView, coordinator: Coordinator) {
         coordinator.lastReloadToken = reloadToken
-        // A real https base URL is required, otherwise YouTube refuses to play embedded videos.
         webView.loadHTMLString(html, baseURL: URL(string: "https://www.youtube.com"))
     }
 
@@ -112,7 +113,6 @@ private struct YouTubeWebView: UIViewRepresentable {
 
         func webView(_ webView: WKWebView, didFailProvisionalNavigation navigation: WKNavigation!, withError error: Error) { onFail() }
 
-        /// Keep playback inside the embed; open any other link outside the app.
         func webView(
             _ webView: WKWebView,
             decidePolicyFor navigationAction: WKNavigationAction,

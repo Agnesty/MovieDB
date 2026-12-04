@@ -1,9 +1,6 @@
 import Foundation
 import Observation
 
-/// Reusable endless-scrolling state machine used by the movie list and the review list.
-/// It owns the pages loaded so far, guards against duplicate/concurrent loads and
-/// keeps first-page errors separate from "load more" errors.
 @MainActor
 @Observable
 final class PagedList<Item: Identifiable & Decodable & Sendable> where Item.ID: Hashable & Sendable {
@@ -15,7 +12,6 @@ final class PagedList<Item: Identifiable & Decodable & Sendable> where Item.ID: 
         case failed(String)
     }
 
-    /// TMDB rejects page numbers above 500.
     static var maxPage: Int { 500 }
 
     private(set) var items: [Item] = []
@@ -35,7 +31,6 @@ final class PagedList<Item: Identifiable & Decodable & Sendable> where Item.ID: 
 
     var hasMore: Bool { currentPage < min(totalPages, Self.maxPage) }
 
-    /// Loads (or reloads) the first page.
     func reload() async {
         guard state != .loading else { return }
         state = .loading
@@ -54,7 +49,6 @@ final class PagedList<Item: Identifiable & Decodable & Sendable> where Item.ID: 
         }
     }
 
-    /// Call from `onAppear` of each row; loads the next page when the user nears the end.
     func loadNextIfNeeded(current item: Item) async {
         guard state == .loaded, !isLoadingMore, hasMore else { return }
         guard let index = items.firstIndex(where: { $0.id == item.id }),
@@ -62,7 +56,6 @@ final class PagedList<Item: Identifiable & Decodable & Sendable> where Item.ID: 
         await loadNext()
     }
 
-    /// Explicit retry for a failed "load more".
     func loadNext() async {
         guard state == .loaded, !isLoadingMore, hasMore else { return }
         isLoadingMore = true

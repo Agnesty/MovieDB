@@ -1,8 +1,6 @@
 import Foundation
 import Observation
 
-/// The trailer module has no Interactor: the video key is already known and there is no business logic,
-/// so the presenter only validates the key and tracks the web view's load state.
 @MainActor
 @Observable
 final class TrailerPresenter {
@@ -22,8 +20,6 @@ final class TrailerPresenter {
         if !Self.isValid(key: videoKey) { state = .failed }
     }
 
-    /// YouTube ids only contain letters, digits, "-" and "_". Anything else is rejected
-    /// so it can never be injected into the embed HTML.
     static func isValid(key: String) -> Bool {
         !key.isEmpty && key.count <= 32 && key.allSatisfy { $0.isASCII && ($0.isLetter || $0.isNumber || $0 == "-" || $0 == "_") }
     }
@@ -42,7 +38,6 @@ final class TrailerPresenter {
         """
     }
 
-    /// Fallback when the embed cannot play.
     var youTubeWatchURL: URL? {
         isKeyValid ? URL(string: "https://www.youtube.com/watch?v=\(videoKey)") : nil
     }

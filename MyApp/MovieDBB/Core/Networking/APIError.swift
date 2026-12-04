@@ -1,6 +1,5 @@
 import Foundation
 
-/// All failures the networking layer can surface to the rest of the app.
 enum APIError: Error, Equatable, LocalizedError {
     case missingAPIKey
     case invalidURL
@@ -32,7 +31,6 @@ enum APIError: Error, Equatable, LocalizedError {
         }
     }
 
-    /// Maps any thrown error to an `APIError`.
     static func from(_ error: Error) -> APIError {
         if let apiError = error as? APIError { return apiError }
         if let urlError = error as? URLError {

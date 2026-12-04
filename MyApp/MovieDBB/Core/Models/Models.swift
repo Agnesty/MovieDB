@@ -9,7 +9,6 @@ struct GenreResponse: Decodable, Sendable {
     let genres: [Genre]
 }
 
-/// Generic TMDB paginated envelope.
 struct Paginated<Item: Decodable & Sendable>: Decodable, Sendable {
     let page: Int
     let results: [Item]
@@ -67,7 +66,6 @@ struct VideoResponse: Decodable, Sendable {
 }
 
 extension Array where Element == Video {
-    /// The best YouTube trailer: official trailers first, otherwise any YouTube trailer, otherwise nil.
     var bestYouTubeTrailer: Video? {
         let trailers = filter { $0.site == "YouTube" && $0.type == "Trailer" }
         return trailers.first(where: { $0.official == true }) ?? trailers.first

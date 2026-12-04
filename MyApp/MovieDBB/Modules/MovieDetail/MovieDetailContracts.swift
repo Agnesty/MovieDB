@@ -2,7 +2,6 @@ import Foundation
 
 protocol MovieDetailInteracting: Sendable {
     func fetchDetail(id: Int) async throws -> MovieDetail
-    /// Returns the best YouTube trailer, or `nil` when the movie has none.
     func fetchTrailer(movieID: Int) async throws -> Video?
 }
 
